@@ -49,6 +49,15 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
 .cd table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
 .cd th, .cd td { text-align:right; padding:6px 8px; border-bottom:1px solid var(--color-border-line); white-space:nowrap; }
 .cd th:first-child, .cd td:first-child { text-align:left; }
+.cd th[data-field] { cursor:pointer; user-select:none; }
+.cd th[aria-sort="ascending"]::after { content:" \25B2"; font-size:.8em; }
+.cd th[aria-sort="descending"]::after { content:" \25BC"; font-size:.8em; }
+.cd tr[data-click] { cursor:pointer; }
+.cd tr[data-click]:hover td { background:var(--color-bg); }
+.cd tr[data-on] td { font-weight:600; }
+.cd-bar[data-click] { cursor:pointer; }
+.cd-bar[data-click]:hover { background:var(--color-bg); }
+.cd-chipx { font:inherit; font-size:var(--cds-font-size-caption); color:var(--color-fg); background:var(--color-panel); border:1px solid var(--color-fg-muted); border-radius:999px; padding:3px 10px; cursor:pointer; }
 .cd-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:var(--cds-gap-md); }
 
 </style>
@@ -84,6 +93,7 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
         </select>
       </label>
     </div>
+    <div class="cd-row" data-draw="active" aria-live="polite"></div>
     <p class="cd-muted">Counts on the buttons are videos in the dates and platform chosen. The number of videos is each distinct link counted once, so a link that appears in two sheets is not counted twice.</p>
   </section>
 
@@ -94,6 +104,18 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
     <div class="cd-card" id="k-med"><span class="cd-muted">Typical views per video (median)</span><span class="cd-big" data-draw="k-median">—</span><span class="cd-muted">videos with a count only</span></div>
     <div class="cd-card" id="k-gfx"><span class="cd-muted">Graphics and carousels</span><span class="cd-big" data-draw="k-graphics">—</span><span class="cd-muted">not counted as videos</span></div>
   </div>
+
+  <section class="cd-card" id="bycat">
+    <h2>Summary of all posts by content type</h2>
+    <p class="cd-muted">Daily posts, Vox pop, Positive stories and Interviews side by side. Uses the dates, platform and channel chosen above. Click a row to filter the whole page to that type, and click a column heading to sort.</p>
+    <div class="cd-scroll">
+      <table id="cattable" data-source="bycat" data-row-key="label">
+        <thead><tr><th data-field="label">Content type</th><th data-field="videos">Videos</th><th data-field="channels">Channels</th><th data-field="with_views">With views</th><th data-field="views">Views logged</th><th data-field="median">Median views</th><th data-field="graphics">Graphics</th><th data-field="first">First date</th><th data-field="last">Last date</th><th data-field="undated">No date found</th></tr></thead>
+        <tbody data-draw="catrows"></tbody>
+      </table>
+    </div>
+  </section>
+
 
   <p class="cd-warn" id="coverage" data-draw="coverage">—</p>
 
@@ -107,25 +129,15 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
         </select>
       </label>
     </div>
-    <p class="cd-muted">Each bar is one day. Days with no videos stay on the axis so gaps in the sheets show. A link that sits in two sheets is shown under its most specific type: Interviews, then Vox pop, then Positive stories, then Daily posts.</p>
+    <p class="cd-muted">Each bar is one day. Click a bar to filter to that day. Days with no videos stay on the axis so gaps in the sheets show. A link that sits in two sheets is shown under its most specific type: Interviews, then Vox pop, then Positive stories, then Daily posts.</p>
     <div class="cd-chart" data-draw="daychart" data-source="byday">—</div>
   </section>
 
-  <section class="cd-card" id="bycat">
-    <h2>By content type</h2>
-    <p class="cd-muted">Uses the dates and platform above. The content type button does not change this table.</p>
-    <div class="cd-scroll">
-      <table id="cattable" data-source="bycat" data-row-key="label">
-        <thead><tr><th data-field="label">Content type</th><th data-field="videos">Videos</th><th data-field="channels">Channels</th><th data-field="with_views">With views</th><th data-field="views">Views logged</th><th data-field="graphics">Graphics</th><th data-field="first">First date</th><th data-field="last">Last date</th><th data-field="undated">No date found</th></tr></thead>
-        <tbody data-draw="catrows"></tbody>
-      </table>
-    </div>
-  </section>
 
   <div class="cd-grid">
     <section class="cd-card" id="platforms">
       <h2>Platform split</h2>
-      <p class="cd-muted">Share of logged views. Only videos with a view count are included.</p>
+      <p class="cd-muted">Share of logged views. Only videos with a view count are included. Click a platform to filter, and click a column heading to sort.</p>
       <div data-draw="platbars" data-source="byplatform">—</div>
       <div class="cd-scroll">
         <table id="plattable" data-source="byplatform" data-row-key="platform">
@@ -136,24 +148,15 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
     </section>
     <section class="cd-card" id="top-channels">
       <h2>Top channels by videos</h2>
-      <p class="cd-muted">Top 12 for the filters above, with each bar split into the four content types.</p>
+      <p class="cd-muted">Top 12 for the filters above, with each bar split into the four content types. Click a bar to filter to that channel.</p>
       <div data-draw="chbars" data-source="bychannel">—</div>
     </section>
   </div>
 
   <section class="cd-card" id="channels">
     <h2>Videos and views by channel</h2>
-    <div class="cd-row">
-      <label class="cd-field" for="f-sort">Sort by
-        <select id="f-sort">
-          <option value="videos">Videos</option>
-          <option value="views">Views logged</option>
-          <option value="channel">Channel name</option>
-          <option value="last">Latest post</option>
-        </select>
-      </label>
-    </div>
-    <div class="cd-scroll">
+    <p class="cd-muted">Click a column heading to sort, or a channel to filter the whole page to it.</p>
+        <div class="cd-scroll">
       <table id="chtable" data-source="bychannel" data-row-key="channel">
         <thead><tr><th data-field="channel">Channel</th><th data-field="videos">Videos</th><th data-field="daily">Daily posts</th><th data-field="vox">Vox pop</th><th data-field="stories">Positive stories</th><th data-field="interview">Interviews</th><th data-field="with_views">With views</th><th data-field="views">Views logged</th><th data-field="share">Share</th><th data-field="median">Median</th><th data-field="last">Latest post</th></tr></thead>
         <tbody data-draw="chrows"></tbody>
@@ -180,7 +183,7 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
 <script>
 // Small stand-in for the dashboard runtime so the same page code runs on any web host.
 const dash=(()=>{
-  const defaults={category:'all',from:'',to:'',platform:'',sort:'videos',split:'type'};
+  const defaults={category:'all',from:'',to:'',platform:'',channel:'',sort:'videos',split:'type'};
   let params={...defaults},cache={},raf=0;const loaders={},calcs={},draws={},onData=[];
   const colors=['#2563eb','#e8590c','#2f9e44','#9c36b5','#868e96'];
   function data(id){
@@ -197,7 +200,7 @@ const dash=(()=>{
   function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
   window.addEventListener('resize',schedule);
   return {colors,
-    loader:(id,o)=>{loaders[id]=o},calc:(id,o)=>{calcs[id]=o},draw:(n,d)=>{draws[n]=d},onData:(f)=>{onData.push(f)},
+    loader:(id,o)=>{loaders[id]=o},calc:(id,o)=>{calcs[id]=o},draw:(n,d)=>{if(d===undefined){schedule();return}draws[n]=d},onData:(f)=>{onData.push(f)},
     data,params:()=>({...params}),
     setParams:(p)=>{Object.keys(p).forEach((k)=>{params[k]=p[k]==null?defaults[k]:p[k]});schedule()},
     resetParams:()=>{params={...defaults};schedule()},render};
@@ -205,9 +208,11 @@ const dash=(()=>{
 </script>
 <script>
 
+const DEFAULT_PARAMS = {category: 'all', from: '', to: '', platform: '', channel: '', sort: 'videos', split: 'type'};
 const PLAT = ['Facebook', 'Instagram', 'YouTube', 'Other'];
 const CATS = [['all', 'All'], ['daily', 'Daily posts'], ['vox', 'Vox pop'], ['stories', 'Positive stories'], ['interview', 'Interviews']];
 const TYPES = CATS.slice(1);
+const med = (a) => { const n = a.slice().sort((x, y) => x - y), m = Math.floor(n.length / 2); return n.length ? (n.length % 2 ? n[m] : Math.round((n[m - 1] + n[m]) / 2)) : null; };
 const typeColor = (k) => dash.colors[TYPES.findIndex(([t]) => t === k) % dash.colors.length];
 
 dash.loader('links', {description: 'One row per distinct video or graphic link, with its date, channel, platform and view count where known', fn: ({answer}) => {
@@ -221,8 +226,8 @@ dash.calc('bounds', {title: 'Date range of the data', description: 'Earliest and
 }});
 
 dash.calc('kpi', {title: 'Headline numbers', description: 'Videos, channels and views for the chosen content type, dates and platform', inputs: ['links'], fn: (links) => {
-  const p = dash.params(), cat = p.category || 'all', from = p.from || '', to = p.to || '', plat = p.platform || '';
-  const mine = links.filter((r) => (cat === 'all' || r[cat] === 1) && (!plat || r.platform === plat) && (!(from || to) || (r.date && (!from || r.date >= from) && (!to || r.date <= to))));
+  const p = dash.params(), cat = p.category || 'all', from = p.from || '', to = p.to || '', plat = p.platform || '', chan = p.channel || '';
+  const mine = links.filter((r) => (cat === 'all' || r[cat] === 1) && (!plat || r.platform === plat) && (!chan || r.channel === chan) && (!(from || to) || (r.date && (!from || r.date >= from) && (!to || r.date <= to))));
   const vids = mine.filter((r) => r.kind === 'video');
   const nums = vids.filter((r) => r.views != null).map((r) => r.views).sort((a, b) => a - b);
   const mid = Math.floor(nums.length / 2);
@@ -232,22 +237,22 @@ dash.calc('kpi', {title: 'Headline numbers', description: 'Videos, channels and 
 }});
 
 dash.calc('bycat', {title: 'By content type', description: 'Videos, channels and views per content type for the chosen dates and platform', inputs: ['links'], fn: (links) => {
-  const p = dash.params(), from = p.from || '', to = p.to || '', plat = p.platform || '';
-  const base = links.filter((r) => (!plat || r.platform === plat) && (!(from || to) || (r.date && (!from || r.date >= from) && (!to || r.date <= to))));
+  const p = dash.params(), from = p.from || '', to = p.to || '', plat = p.platform || '', chan = p.channel || '';
+  const base = links.filter((r) => (!plat || r.platform === plat) && (!chan || r.channel === chan) && (!(from || to) || (r.date && (!from || r.date >= from) && (!to || r.date <= to))));
   return CATS.map(([cat, label]) => {
     const mine = base.filter((r) => cat === 'all' || r[cat] === 1);
     const vids = mine.filter((r) => r.kind === 'video');
     const dates = vids.map((r) => r.date).filter(Boolean).sort();
     const withViews = vids.filter((r) => r.views != null);
     return {cat, label, videos: vids.length, channels: new Set(vids.map((r) => r.channel)).size, with_views: withViews.length,
-      views: withViews.reduce((s, r) => s + r.views, 0), graphics: mine.length - vids.length,
+      views: withViews.reduce((s, r) => s + r.views, 0), median: med(withViews.map((r) => r.views)), graphics: mine.length - vids.length,
       first: dates[0] || '', last: dates[dates.length - 1] || '', undated: vids.filter((r) => !r.date).length};
   });
 }});
 
 dash.calc('byday', {title: 'Videos per day', description: 'Videos, channels and views per day for the chosen filters, with empty days kept', inputs: ['links'], fn: (links) => {
-  const p = dash.params(), cat = p.category || 'all', from = p.from || '', to = p.to || '', plat = p.platform || '';
-  const vids = links.filter((r) => r.kind === 'video' && r.date && (cat === 'all' || r[cat] === 1) && (!plat || r.platform === plat) && (!from || r.date >= from) && (!to || r.date <= to));
+  const p = dash.params(), cat = p.category || 'all', from = p.from || '', to = p.to || '', plat = p.platform || '', chan = p.channel || '';
+  const vids = links.filter((r) => r.kind === 'video' && r.date && (cat === 'all' || r[cat] === 1) && (!plat || r.platform === plat) && (!chan || r.channel === chan) && (!from || r.date >= from) && (!to || r.date <= to));
   if (!vids.length) return [];
   const days = {};
   vids.forEach((r) => { (days[r.date] = days[r.date] || []).push(r); });
@@ -265,8 +270,8 @@ dash.calc('byday', {title: 'Videos per day', description: 'Videos, channels and 
 }});
 
 dash.calc('byplatform', {title: 'By platform', description: 'Videos and logged views per platform for the chosen filters', inputs: ['links'], fn: (links) => {
-  const p = dash.params(), cat = p.category || 'all', from = p.from || '', to = p.to || '', plat = p.platform || '';
-  const vids = links.filter((r) => r.kind === 'video' && (cat === 'all' || r[cat] === 1) && (!plat || r.platform === plat) && (!(from || to) || (r.date && (!from || r.date >= from) && (!to || r.date <= to))));
+  const p = dash.params(), cat = p.category || 'all', from = p.from || '', to = p.to || '', plat = p.platform || '', chan = p.channel || '';
+  const vids = links.filter((r) => r.kind === 'video' && (cat === 'all' || r[cat] === 1) && (!plat || r.platform === plat) && (!chan || r.channel === chan) && (!(from || to) || (r.date && (!from || r.date >= from) && (!to || r.date <= to))));
   const total = vids.reduce((s, r) => s + (r.views || 0), 0);
   return PLAT.map((platform) => {
     const mine = vids.filter((r) => r.platform === platform);
@@ -388,10 +393,12 @@ dash.draw('lead', (el) => {
   if (k.status !== 'ok') { el.textContent = k.status === 'error' ? 'Could not load the data.' : '—'; return; }
   const p = dash.params(), r = k.data[0];
   const when = p.from || p.to ? ' between ' + dmy(p.from || '') + ' and ' + dmy(p.to || '') : '';
-  const where = (p.platform ? ' on ' + p.platform : '') + when;
+  const where = (p.channel ? ' from ' + p.channel : '') + (p.platform ? ' on ' + p.platform : '') + when;
   if (!r.videos) { el.textContent = 'No ' + catName(p.category || 'all').toLowerCase() + ' videos match these filters.'; return; }
-  el.replaceChildren(catName(p.category || 'all') + ': ', span(full(r.videos), 'kpi', 'videos'), ' videos from ', span(full(r.channels), 'kpi', 'channels'),
-    ' channels' + where + '. ', span(short(r.views), 'kpi', 'views'), ' views are logged, on ', span(full(r.with_views), 'kpi', 'with_views'), ' of the videos.');
+  const head = [catName(p.category || 'all') + ': ', span(full(r.videos), 'kpi', 'videos')];
+  const mid = p.channel ? [' videos from ' + p.channel + (p.platform ? ' on ' + p.platform : '') + when + '. ']
+    : [' videos from ', span(full(r.channels), 'kpi', 'channels'), (r.channels === 1 ? ' channel' : ' channels') + where + '. '];
+  el.replaceChildren(...head, ...mid, span(short(r.views), 'kpi', 'views'), ' views are logged, on ', span(full(r.with_views), 'kpi', 'with_views'), ' of the videos.');
 });
 
 dash.draw('coverage', (el) => {
@@ -429,7 +436,8 @@ dash.draw('daychart', {
     svg.append('g').selectAll('g').data(stack).join('g').attr('fill', (d, i) => colorOf(d.key, i))
       .selectAll('rect').data((d) => d.map((v) => ({v, key: d.key}))).join('rect')
       .attr('x', (d) => x(d.v.data.date)).attr('width', x.bandwidth()).attr('y', (d) => y(d.v[1])).attr('height', (d) => Math.max(0, y(d.v[0]) - y(d.v[1])));
-    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.date) - 2).attr('width', x.bandwidth() + 4).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.date) - 2).attr('width', x.bandwidth() + 4).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('click', (event, r) => { const p = dash.params(); dash.setParams(p.from === r.date && p.to === r.date ? {from: '', to: ''} : {from: r.date, to: r.date}); })
       .on('mousemove', (event, r) => {
         const b = el.getBoundingClientRect();
         tip.style('display', 'block').text(dmy(r.date) + ': ' + full(r.videos) + ' videos (' + keys.filter((k) => r[k]).map((k) => label(k) + ' ' + r[k]).join(', ') + '), ' + full(r.channels) + ' channels, ' + short(r.views) + ' views logged')
@@ -448,24 +456,63 @@ dash.draw('daychart', {
   unmount: () => {}
 });
 
-function table(name, src, cols) {
+const sortState = {};
+const blank = (v) => v == null || v === '';
+function table(name, src, cols, row) {
   dash.draw(name, (el) => {
     const s = dash.data(src);
     if (s.status !== 'ok') { el.replaceChildren(); return; }
-    el.replaceChildren(...s.data.map((r) => {
+    const st = sortState[name];
+    const rows = s.data.slice();
+    if (st) rows.sort((a, b) => {
+      const x = a[st.f], y = b[st.f];
+      if (blank(x) && blank(y)) return 0;
+      if (blank(x)) return 1;
+      if (blank(y)) return -1;
+      return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))) * st.dir;
+    });
+    el.replaceChildren(...rows.map((r) => {
       const tr = document.createElement('tr');
       cols.forEach(([f, fmt]) => { const td = document.createElement('td'); td.textContent = fmt(r[f]); tr.append(td); });
+      if (row) {
+        tr.dataset.click = '1'; tr.tabIndex = 0;
+        if (row.on(r)) tr.dataset.on = '1';
+        tr.onclick = () => row.click(r);
+        tr.onkeydown = (e) => { if (e.key === 'Enter') row.click(r); };
+      }
       return tr;
     }));
   });
 }
+document.querySelectorAll('table[data-source]').forEach((t) => {
+  const body = t.querySelector('tbody[data-draw]');
+  if (!body) return;
+  const name = body.dataset.draw;
+  t.querySelectorAll('th[data-field]').forEach((th, i) => {
+    th.tabIndex = 0;
+    const go = () => {
+      const f = th.dataset.field, cur = sortState[name];
+      const dir = cur && cur.f === f ? -cur.dir : (i === 0 ? 1 : -1);
+      sortState[name] = {f, dir};
+      t.querySelectorAll('th').forEach((h) => h.removeAttribute('aria-sort'));
+      th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+      dash.draw(name);
+    };
+    th.onclick = go;
+    th.onkeydown = (e) => { if (e.key === 'Enter') go(); };
+  });
+});
+const setOrClear = (key, value) => dash.setParams({[key]: dash.params()[key] === value ? '' : value});
 const txt = (v) => v === '' || v == null ? '—' : String(v);
 const n0 = (v) => v == null ? '—' : d3.format(',')(v);
-table('catrows', 'bycat', [['label', txt], ['videos', n0], ['channels', n0], ['with_views', n0], ['views', n0], ['graphics', n0], ['first', (v) => v ? dmy(v) : '—'], ['last', (v) => v ? dmy(v) : '—'], ['undated', n0]]);
-table('platrows', 'byplatform', [['platform', txt], ['videos', n0], ['with_views', n0], ['views', n0], ['share', (v) => v == null ? '—' : v + '%'], ['median', n0]]);
-table('chrows', 'bychannel', [['channel', txt], ['videos', n0], ['daily', n0], ['vox', n0], ['stories', n0], ['interview', n0], ['with_views', n0], ['views', n0], ['share', (v) => v == null ? '—' : v + '%'], ['median', n0], ['last', (v) => v ? dmy(v) : '—']]);
+table('catrows', 'bycat', [['label', txt], ['videos', n0], ['channels', n0], ['with_views', n0], ['views', n0], ['median', n0], ['graphics', n0], ['first', (v) => v ? dmy(v) : '—'], ['last', (v) => v ? dmy(v) : '—'], ['undated', n0]],
+  {click: (r) => dash.setParams({category: r.cat}), on: (r) => r.cat === (dash.params().category || 'all')});
+table('platrows', 'byplatform', [['platform', txt], ['videos', n0], ['with_views', n0], ['views', n0], ['share', (v) => v == null ? '—' : v + '%'], ['median', n0]],
+  {click: (r) => setOrClear('platform', r.platform), on: (r) => r.platform === dash.params().platform});
+table('chrows', 'bychannel', [['channel', txt], ['videos', n0], ['daily', n0], ['vox', n0], ['stories', n0], ['interview', n0], ['with_views', n0], ['views', n0], ['share', (v) => v == null ? '—' : v + '%'], ['median', n0], ['last', (v) => v ? dmy(v) : '—']],
+  {click: (r) => setOrClear('channel', r.channel), on: (r) => r.channel === dash.params().channel});
 
-function bars(name, src, labelKey, valueKey, valueText, limit) {
+function bars(name, src, labelKey, valueKey, valueText, limit, onClick) {
   dash.draw(name, (el) => {
     const s = dash.data(src);
     el.classList.toggle('dash-skeleton', s.status === 'loading');
@@ -475,6 +522,7 @@ function bars(name, src, labelKey, valueKey, valueText, limit) {
     const max = d3.max(rows, (r) => r[valueKey]) || 1;
     el.replaceChildren(...rows.map((r, i) => {
       const row = document.createElement('div'); row.className = 'cd-bar'; row.title = r[labelKey] + ': ' + valueText(r);
+      if (onClick) { row.dataset.click = '1'; row.onclick = () => onClick(r); }
       const n = document.createElement('span'); n.className = 'cd-name'; n.textContent = r[labelKey];
       const track = document.createElement('span'); track.className = 'cd-track';
       const fill = document.createElement('span'); fill.className = 'cd-fill';
@@ -485,7 +533,7 @@ function bars(name, src, labelKey, valueKey, valueText, limit) {
     }));
   });
 }
-bars('platbars', 'byplatform', 'platform', 'views', (r) => short(r.views) + (r.share != null ? ' · ' + r.share + '%' : ''), 4);
+bars('platbars', 'byplatform', 'platform', 'views', (r) => short(r.views) + (r.share != null ? ' · ' + r.share + '%' : ''), 4, (r) => setOrClear('platform', r.platform));
 dash.draw('chbars', (el) => {
   const s = dash.data('bychannel');
   el.classList.toggle('dash-skeleton', s.status === 'loading');
@@ -501,7 +549,7 @@ dash.draw('chbars', (el) => {
     item.append(sw, name); legend.append(item);
   });
   el.replaceChildren(legend, ...rows.map((r) => {
-    const row = document.createElement('div'); row.className = 'cd-bar';
+    const row = document.createElement('div'); row.className = 'cd-bar'; row.dataset.click = '1'; row.onclick = () => setOrClear('channel', r.channel);
     row.title = r.channel + ': ' + TYPES.filter(([k]) => r[k]).map(([k, name]) => name + ' ' + r[k]).join(', ');
     const n = document.createElement('span'); n.className = 'cd-name'; n.textContent = r.channel;
     const track = document.createElement('span'); track.className = 'cd-track'; track.style.display = 'flex'; track.style.width = (r.videos / max * 100) + '%';
@@ -514,6 +562,17 @@ dash.draw('chbars', (el) => {
     const val = document.createElement('span'); val.className = 'cd-val'; val.textContent = full(r.videos);
     row.append(n, wrap, val); return row;
   }));
+});
+
+dash.draw('active', (el) => {
+  const p = dash.params(), chips = [];
+  const add = (text, clear) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cd-chipx'; b.textContent = text + ' ✕'; b.setAttribute('aria-label', 'Remove filter ' + text); b.onclick = () => dash.setParams(clear); chips.push(b); };
+  if (p.channel) add('Channel: ' + p.channel, {channel: ''});
+  if (p.platform) add('Platform: ' + p.platform, {platform: ''});
+  if (p.from || p.to) add('Dates: ' + (p.from && p.from === p.to ? dmy(p.from) : dmy(p.from) + ' to ' + dmy(p.to)), {from: '', to: ''});
+  if ((p.category || 'all') !== 'all') add('Type: ' + catName(p.category), {category: 'all'});
+  if (chips.length > 1) { const b = document.createElement('button'); b.type = 'button'; b.className = 'cd-btn'; b.textContent = 'Clear all filters'; b.onclick = () => dash.setParams({category: 'all', from: '', to: '', platform: '', channel: ''}); chips.push(b); }
+  el.replaceChildren(...chips);
 });
 
 dash.draw('how', (el) => {
