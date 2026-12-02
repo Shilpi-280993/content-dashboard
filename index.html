@@ -152,7 +152,7 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 Cambria, Geo
   </section>
   <section class="cd-card" id="bd-stories-card">
     <h3>Positive stories by date</h3>
-    <p class="cd-muted">The Positive stories sheet does not label main videos and reels either, so the same link rule is used: Facebook reels, Instagram reels and YouTube Shorts are Reels; every other video is a Main video.</p>
+    <p class="cd-muted">The Positive stories sheet does not label main videos and reels either, so the same link rule is used: Facebook reels, Instagram reels and YouTube Shorts are Reels; every other video is a Main video. # channels counts the channels that posted a main video that day, so a channel with only reels is not counted.</p>
     <div class="cd-scroll">
       <table class="cd-bordered" data-source="bydate" data-row-key="date">
         <thead><tr><th rowspan="2" data-field="date">Date</th><th rowspan="2" data-field="channels">Stories posted<br>(# channels)</th><th colspan="3" class="grp">Main video</th><th colspan="3" class="grp">Reels</th></tr><tr><th data-field="m_fb" class="gs">FB</th><th data-field="m_ig">IG</th><th data-field="m_yt">YT</th><th data-field="rs_fb" class="gs">FB</th><th data-field="rs_ig">IG</th><th data-field="rs_yt">YT</th></tr></thead>
@@ -162,7 +162,7 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 Cambria, Geo
   </section>
   <section class="cd-card" id="bd-interview-card">
     <h3>Interviews by date</h3>
-    <p class="cd-muted">Main video and reels as labelled in the Interviews sheet, by the platform column each link sits in. The sheet has one Reel Links group, so reels are not split into Reel 1, 2 and 3.</p>
+    <p class="cd-muted">Main video and reels as labelled in the Interviews sheet, by the platform column each link sits in. The sheet has one Reel Links group, so reels are not split into Reel 1, 2 and 3. # channels counts the channels that posted a main video that day, so a channel with only reels is not counted.</p>
     <div class="cd-scroll">
       <table class="cd-bordered" data-source="bydate" data-row-key="date">
         <thead><tr><th rowspan="2" data-field="date">Date</th><th rowspan="2" data-field="channels">Interviews done<br>(# channels)</th><th colspan="3" class="grp">Main video</th><th colspan="3" class="grp">All reels</th></tr><tr><th data-field="m_fb" class="gs">FB</th><th data-field="m_ig">IG</th><th data-field="m_yt">YT</th><th data-field="rs_fb" class="gs">FB</th><th data-field="rs_ig">IG</th><th data-field="rs_yt">YT</th></tr></thead>
@@ -367,11 +367,12 @@ dash.calc('bydate', {title: 'Summary by date', description: 'Videos per day by p
       if (cat === 'daily' || cat === 'stories') {
         zeroMR(row);
         v.forEach((r) => { const x = mrOf(r, cat); if (x) row[x[0] + '_' + x[1]]++; });
+        if (cat === 'stories') row.channels = new Set(v.filter((r) => { const x = mrOf(r, cat); return x && x[0] === 'm'; }).map((r) => r.channel)).size;
       } else {
         if (cat === 'vox') { row.op = opd[d] ? opd[d].op : 0; row.pro = opd[d] ? opd[d].pro : 0; }
         const fk = {vox: 'sv', stories: 'ss', interview: 'si'}[cat], fp = {vox: 'pv', stories: 'ps', interview: 'pi'}[cat];
         ['m', 'r1', 'r2', 'r3', 'r4', 'rs'].forEach((k) => ['fb', 'ig', 'yt'].forEach((q) => { row[k + '_' + q] = 0; }));
-        if (cat === 'vox') row.channels = new Set(v.filter((r) => r.sv === 'main').map((r) => r.channel)).size;
+        if (cat === 'vox' || cat === 'interview') { const mk = cat === 'vox' ? 'sv' : 'si'; row.channels = new Set(v.filter((r) => r[mk] === 'main').map((r) => r.channel)).size; }
         v.forEach((r) => {
           const q = pk[r[fp] || r.platform], sl = r[fk];
           if (!q || !sl) return;
