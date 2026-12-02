@@ -126,26 +126,6 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 Cambria, Geo
     </div>
   </section>
 
-  <section class="cd-card" id="channels">
-    <h2>Videos and views by channel</h2>
-    <div class="cd-row">
-      <label class="cd-field" for="f-fmt">Format
-        <select id="f-fmt">
-          <option value="">All videos</option>
-          <option value="main">Main video</option>
-          <option value="reels">Reels</option>
-        </select>
-      </label>
-    </div>
-    <p class="cd-muted">Videos by content type and platform for each channel, using the dates and platform chosen above. A link that sits in two content types is counted under each of them, while the Videos column counts every distinct link once. The Format filter keeps only main videos or only reels. Click a column heading to sort, or a channel to filter the whole page to it.</p>
-    <div class="cd-scroll">
-      <table id="chtable" class="cd-bordered" data-source="bychan2" data-row-key="channel">
-        <thead><tr><th rowspan="2" data-field="channel">Channel</th><th rowspan="2" data-field="videos">Videos</th><th colspan="3" class="grp">Daily posts</th><th colspan="3" class="grp">Interviews</th><th colspan="3" class="grp">Positive stories</th><th colspan="3" class="grp">Vox pop</th><th rowspan="2" data-field="views">Views logged (million)</th><th rowspan="2" data-field="share">Share</th><th rowspan="2" data-field="median">Median views</th><th rowspan="2" data-field="graphics">Graphics</th><th rowspan="2" data-field="first">From</th><th rowspan="2" data-field="last">To</th><th rowspan="2" data-field="undated">No date found</th></tr><tr><th data-field="d_yt" class="gs">YT</th><th data-field="d_ig">IG</th><th data-field="d_fb">FB</th><th data-field="i_yt" class="gs">YT</th><th data-field="i_ig">IG</th><th data-field="i_fb">FB</th><th data-field="s_yt" class="gs">YT</th><th data-field="s_ig">IG</th><th data-field="s_fb">FB</th><th data-field="v_yt" class="gs">YT</th><th data-field="v_ig">IG</th><th data-field="v_fb">FB</th></tr></thead>
-        <tbody data-draw="chrows"></tbody>
-      </table>
-    </div>
-  </section>
-
   <section id="bydate-intro">
     <h2>Summary by date</h2>
     <p class="cd-muted">One table for each content type, one row per day, in the same layout as the Vox pop summary tab. Each figure counts distinct videos, so a link used twice is counted once. Channels is how many channels posted at least one video that day. The Total row adds the days up, so its channels figure adds each day's channels. Shading: in every column a deeper blue is a higher number for that column, and the channels column runs from red (fewest) to green (most). Uses the dates, platform and channel chosen above; click a row to filter the whole page to that day, and click a heading to sort.</p>
@@ -192,6 +172,27 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 Cambria, Geo
   </section>
 
   <p class="cd-warn" id="coverage" data-draw="coverage">—</p>
+
+  <section class="cd-card" id="channels">
+    <h2>Videos and views by channel</h2>
+    <div class="cd-row">
+      <label class="cd-field" for="f-fmt">Format
+        <select id="f-fmt">
+          <option value="">All videos</option>
+          <option value="main">Main video</option>
+          <option value="reels">Reels</option>
+        </select>
+      </label>
+    </div>
+    <p class="cd-muted">Videos by content type and platform for each channel, using the dates and platform chosen above. A link that sits in two content types is counted under each of them, while the Videos column counts every distinct link once. The Format filter keeps only main videos or only reels. Click a column heading to sort, or a channel to filter the whole page to it.</p>
+    <div class="cd-scroll">
+      <table id="chtable" class="cd-bordered" data-source="bychan2" data-row-key="channel">
+        <thead><tr><th rowspan="2" data-field="channel">Channel</th><th rowspan="2" data-field="videos">Videos</th><th colspan="3" class="grp">Daily posts</th><th colspan="3" class="grp">Interviews</th><th colspan="3" class="grp">Positive stories</th><th colspan="3" class="grp">Vox pop</th><th rowspan="2" data-field="views">Views logged (million)</th><th rowspan="2" data-field="share">Share</th><th rowspan="2" data-field="median">Median views</th><th rowspan="2" data-field="graphics">Graphics</th><th rowspan="2" data-field="first">From</th><th rowspan="2" data-field="last">To</th><th rowspan="2" data-field="undated">No date found</th></tr><tr><th data-field="d_yt" class="gs">YT</th><th data-field="d_ig">IG</th><th data-field="d_fb">FB</th><th data-field="i_yt" class="gs">YT</th><th data-field="i_ig">IG</th><th data-field="i_fb">FB</th><th data-field="s_yt" class="gs">YT</th><th data-field="s_ig">IG</th><th data-field="s_fb">FB</th><th data-field="v_yt" class="gs">YT</th><th data-field="v_ig">IG</th><th data-field="v_fb">FB</th></tr></thead>
+        <tbody data-draw="chrows"></tbody>
+      </table>
+    </div>
+  </section>
+
 
   <section class="cd-card" id="byday">
     <h2>Videos per day</h2>
