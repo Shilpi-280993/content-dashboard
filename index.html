@@ -120,8 +120,28 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
     <p class="cd-muted">Daily posts, Vox pop, Positive stories and Interviews side by side. Uses the dates, platform and channel chosen above. Click a row to filter the whole page to that type, and click a column heading to sort.</p>
     <div class="cd-scroll">
       <table id="cattable" class="cd-bordered" data-source="bycat" data-row-key="label">
-        <thead><tr><th rowspan="2" data-field="label">Content type</th><th rowspan="2" data-field="videos">Videos</th><th rowspan="2" data-field="channels">Channels</th><th colspan="3" class="grp">Main video</th><th colspan="3" class="grp">Reels</th><th rowspan="2" data-field="with_views">With views</th><th rowspan="2" data-field="views">Views logged (million)</th><th rowspan="2" data-field="median">Median views</th><th rowspan="2" data-field="graphics">Graphics</th><th rowspan="2" data-field="first">From</th><th rowspan="2" data-field="last">To</th><th rowspan="2" data-field="undated">No date found</th></tr><tr><th data-field="m_fb" class="gs">FB</th><th data-field="m_ig">IG</th><th data-field="m_yt">YT</th><th data-field="rs_fb" class="gs">FB</th><th data-field="rs_ig">IG</th><th data-field="rs_yt">YT</th></tr></thead>
+        <thead><tr><th rowspan="2" data-field="label">Content type</th><th rowspan="2" data-field="videos">Videos</th><th rowspan="2" data-field="channels">Channels</th><th colspan="3" class="grp">Main video</th><th colspan="3" class="grp">Reels</th><th rowspan="2" data-field="views">Views logged (million)</th><th rowspan="2" data-field="median">Median views</th><th rowspan="2" data-field="graphics">Graphics</th><th rowspan="2" data-field="first">From</th><th rowspan="2" data-field="last">To</th><th rowspan="2" data-field="undated">No date found</th></tr><tr><th data-field="m_fb" class="gs">FB</th><th data-field="m_ig">IG</th><th data-field="m_yt">YT</th><th data-field="rs_fb" class="gs">FB</th><th data-field="rs_ig">IG</th><th data-field="rs_yt">YT</th></tr></thead>
         <tbody data-draw="catrows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cd-card" id="channels">
+    <h2>Videos and views by channel</h2>
+    <div class="cd-row">
+      <label class="cd-field" for="f-fmt">Format
+        <select id="f-fmt">
+          <option value="">All videos</option>
+          <option value="main">Main video</option>
+          <option value="reels">Reels</option>
+        </select>
+      </label>
+    </div>
+    <p class="cd-muted">Videos by content type and platform for each channel, using the dates and platform chosen above. A link that sits in two content types is counted under each of them, while the Videos column counts every distinct link once. The Format filter keeps only main videos or only reels. Click a column heading to sort, or a channel to filter the whole page to it.</p>
+    <div class="cd-scroll">
+      <table id="chtable" class="cd-bordered" data-source="bychan2" data-row-key="channel">
+        <thead><tr><th rowspan="2" data-field="channel">Channel</th><th rowspan="2" data-field="videos">Videos</th><th colspan="3" class="grp">Daily posts</th><th colspan="3" class="grp">Interviews</th><th colspan="3" class="grp">Positive stories</th><th colspan="3" class="grp">Vox pop</th><th rowspan="2" data-field="views">Views logged (million)</th><th rowspan="2" data-field="share">Share</th><th rowspan="2" data-field="median">Median views</th><th rowspan="2" data-field="last">Latest post</th></tr><tr><th data-field="d_yt" class="gs">YT</th><th data-field="d_ig">IG</th><th data-field="d_fb">FB</th><th data-field="i_yt" class="gs">YT</th><th data-field="i_ig">IG</th><th data-field="i_fb">FB</th><th data-field="s_yt" class="gs">YT</th><th data-field="s_ig">IG</th><th data-field="s_fb">FB</th><th data-field="v_yt" class="gs">YT</th><th data-field="v_ig">IG</th><th data-field="v_fb">FB</th></tr></thead>
+        <tbody data-draw="chrows"></tbody>
       </table>
     </div>
   </section>
@@ -142,10 +162,10 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
   </section>
   <section class="cd-card" id="bd-vox-card">
     <h3>Vox pop by date</h3>
-    <p class="cd-muted">Main video and reels 1 to 3, by the platform column each link sits in. Reels are all reels together. All reels is Reel 1, 2, 3 and any later reels (Reel 4+) added together, so the reel columns add up to it. Opinion counts are not in the data behind this dashboard, so they are not shown.</p>
+    <p class="cd-muted">Main video and Reels as set out in the Vox pop sheet, by the platform column each link sits in. Reels is every reel column (Reel 1, 2, 3 and later) added together. Opinion counts are not in the data behind this dashboard, so they are not shown.</p>
     <div class="cd-scroll">
       <table class="cd-bordered" data-source="bydate" data-row-key="date">
-        <thead><tr><th rowspan="2" data-field="date">Date</th><th rowspan="2" data-field="channels">Vox pops done<br>(# channels)</th><th colspan="3" class="grp">Main video</th><th colspan="3" class="grp">Reel 1</th><th colspan="3" class="grp">Reel 2</th><th colspan="3" class="grp">Reel 3</th><th colspan="3" class="grp">Reel 4+</th><th colspan="3" class="grp">All reels</th></tr><tr><th data-field="m_fb" class="gs">FB</th><th data-field="m_ig">IG</th><th data-field="m_yt">YT</th><th data-field="r1_fb" class="gs">FB</th><th data-field="r1_ig">IG</th><th data-field="r1_yt">YT</th><th data-field="r2_fb" class="gs">FB</th><th data-field="r2_ig">IG</th><th data-field="r2_yt">YT</th><th data-field="r3_fb" class="gs">FB</th><th data-field="r3_ig">IG</th><th data-field="r3_yt">YT</th><th data-field="r4_fb" class="gs">FB</th><th data-field="r4_ig">IG</th><th data-field="r4_yt">YT</th><th data-field="rs_fb" class="gs">FB</th><th data-field="rs_ig">IG</th><th data-field="rs_yt">YT</th></tr></thead>
+        <thead><tr><th rowspan="2" data-field="date">Date</th><th rowspan="2" data-field="channels">Vox pops done<br>(# channels)</th><th colspan="3" class="grp">Main video</th><th colspan="3" class="grp">Reels</th></tr><tr><th data-field="m_fb" class="gs">FB</th><th data-field="m_ig">IG</th><th data-field="m_yt">YT</th><th data-field="rs_fb" class="gs">FB</th><th data-field="rs_ig">IG</th><th data-field="rs_yt">YT</th></tr></thead>
         <tbody data-draw="bd-vox"></tbody>
       </table>
     </div>
@@ -195,7 +215,7 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
       <div data-draw="platbars" data-source="byplatform">—</div>
       <div class="cd-scroll">
         <table id="plattable" data-source="byplatform" data-row-key="platform">
-          <thead><tr><th data-field="platform">Platform</th><th data-field="videos">Videos</th><th data-field="with_views">With views</th><th data-field="views">Views (million)</th><th data-field="share">Share</th><th data-field="median">Median</th></tr></thead>
+          <thead><tr><th data-field="platform">Platform</th><th data-field="videos">Videos</th><th data-field="views">Views (million)</th><th data-field="share">Share</th><th data-field="median">Median</th></tr></thead>
           <tbody data-draw="platrows"></tbody>
         </table>
       </div>
@@ -207,22 +227,12 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
     </section>
   </div>
 
-  <section class="cd-card" id="channels">
-    <h2>Videos and views by channel</h2>
-    <p class="cd-muted">Click a column heading to sort, or a channel to filter the whole page to it.</p>
-        <div class="cd-scroll">
-      <table id="chtable" data-source="bychannel" data-row-key="channel">
-        <thead><tr><th data-field="channel">Channel</th><th data-field="videos">Videos</th><th data-field="daily">Daily posts</th><th data-field="vox">Vox pop</th><th data-field="stories">Positive stories</th><th data-field="interview">Interviews</th><th data-field="with_views">With views</th><th data-field="views">Views logged (million)</th><th data-field="share">Share</th><th data-field="median">Median</th><th data-field="last">Latest post</th></tr></thead>
-        <tbody data-draw="chrows"></tbody>
-      </table>
-    </div>
-  </section>
 
   <details id="method">
     <summary>How these numbers are counted</summary>
     <p>This is a snapshot of the four Google Sheets (Daily posts, Vox pop, Positive stories, Interviews), plus, for Daily posts, nine more team sheets and a PDF of three channels' tabs (Rozana Spokesman, The City Headlines, Hamdard Media Group and a fourth tab for The Lok Opinion). It does not update when the sheets change.</p>
     <p>One row is one distinct link. A link that sits in more than one sheet is counted once in All and appears under each content type it belongs to. Links repeated inside one sheet are also counted once. Where the same link sits under two channels, it is credited to the first sheet's channel.</p>
-    <p>In the channel table, the daily bars and the top channels chart, a link that sits in two sheets is shown under its most specific type (Interviews, then Vox pop, then Positive stories, then Daily posts), so each row adds up to its video total. The "By content type" table counts a shared link under each type it belongs to.</p>
+    <p>In the daily bars and the top channels chart, a link that sits in two sheets is shown under its most specific type (Interviews, then Vox pop, then Positive stories, then Daily posts), so each bar adds up to its video total. The by content type table and the channel table count a shared link under each type it belongs to.</p>
     <p>Daily posts that are graphics or carousels are counted in the Graphics figure, not as videos. Live posts count as videos.</p>
     <p>Where the sheets gave no date, it was found from the link. Dates found: <span data-draw="how">—</span>. Dates from Facebook and Instagram post data are the post's own date in India time. A date taken from a matching post on another platform is an estimate for the same story.</p>
     <p>A blank view cell means no view count was available. It is never counted as zero, and "views logged" adds only videos that have a count. Views are shown in millions (for example 0.50 is 500,000). Where the sheets had no count, it was read from the platform on 2 Dec 2026: YouTube from YouTube, and Facebook and Instagram from a third-party data service. These are the counts on that day, not on the day the sheet was filled. Posts that were deleted or made private, and a few where the platform returned no count, stay blank.</p>
@@ -237,7 +247,7 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 var(--font-a
 <script>
 // Small stand-in for the dashboard runtime so the same page code runs on any web host.
 const dash=(()=>{
-  const defaults={category:'all',from:'',to:'',platform:'',channel:'',sort:'videos',split:'type'};
+  const defaults={category:'all',from:'',to:'',platform:'',channel:'',sort:'videos',split:'type',fmt:''};
   let params={...defaults},cache={},raf=0;const loaders={},calcs={},draws={},onData=[];
   const colors=['#2563eb','#e8590c','#2f9e44','#9c36b5','#868e96'];
   function data(id){
@@ -403,6 +413,26 @@ dash.calc('bychannel', {title: 'By channel', description: 'Videos by platform an
   return rows.sort(by[sort] || by.videos);
 }});
 
+dash.calc('bychan2', {title: 'By channel and content type', description: 'Videos by content type and platform, and logged views, per channel for the chosen dates, platform and format', inputs: ['links'], fn: (links) => {
+  const p = dash.params(), from = p.from || '', to = p.to || '', plat = p.platform || '', fmt = p.fmt || '';
+  const okType = (r, cat) => { if (!fmt) return true; const x = mrOf(r, cat); return !!x && (fmt === 'main' ? x[0] === 'm' : x[0] === 'rs'); };
+  const okAll = (r) => !fmt || (fmt === 'main' ? r.fm !== 'r' : r.fm === 'r');
+  const vids = links.filter((r) => r.kind === 'video' && (!plat || r.platform === plat) && (!(from || to) || (r.date && (!from || r.date >= from) && (!to || r.date <= to))));
+  const L = [['daily', 'd'], ['interview', 'i'], ['stories', 's'], ['vox', 'v']];
+  const total = vids.filter(okAll).reduce((s, r) => s + (r.views || 0), 0);
+  const rows = [...new Set(vids.map((r) => r.channel))].map((channel) => {
+    const mine = vids.filter((r) => r.channel === channel);
+    const row = {channel};
+    L.forEach(([cat, l]) => { ['yt', 'ig', 'fb'].forEach((q) => { row[l + '_' + q] = 0; }); });
+    L.forEach(([cat, l]) => mine.filter((r) => r[cat] === 1 && okType(r, cat)).forEach((r) => { const x = mrOf(r, cat); if (x) row[l + '_' + x[1]]++; }));
+    const all = mine.filter(okAll), nums = all.filter((r) => r.views != null).map((r) => r.views).sort((a, b) => a - b);
+    const mid = Math.floor(nums.length / 2), views = nums.reduce((s, x) => s + x, 0), dates = all.map((r) => r.date).filter(Boolean).sort();
+    return {...row, videos: all.length, views: nums.length ? views : null, share: nums.length && total ? Math.round(views / total * 1000) / 10 : null,
+      median: nums.length ? (nums.length % 2 ? nums[mid] : Math.round((nums[mid - 1] + nums[mid]) / 2)) : null, last: dates[dates.length - 1] || ''};
+  }).filter((r) => r.videos > 0 || L.some(([c, l]) => r[l + '_yt'] + r[l + '_ig'] + r[l + '_fb'] > 0));
+  return rows.sort((a, b) => b.videos - a.videos || a.channel.localeCompare(b.channel));
+}});
+
 dash.calc('howdated', {title: 'How dates were found', description: 'Number of links by how their date was found, all content types', inputs: ['links'], fn: (links) => {
   const c = {};
   links.forEach((r) => { c[r.how] = (c[r.how] || 0) + 1; });
@@ -443,12 +473,14 @@ document.querySelectorAll('[data-preset]').forEach((b) => {
 document.querySelectorAll('#f-plat').forEach((s) => { s.onchange = () => dash.setParams({platform: s.value}); });
 document.querySelectorAll('#f-sort').forEach((s) => { s.onchange = () => dash.setParams({sort: s.value}); });
 document.querySelectorAll('#f-split').forEach((s) => { s.onchange = () => dash.setParams({split: s.value}); });
+document.querySelectorAll('#f-fmt').forEach((s) => { s.onchange = () => dash.setParams({fmt: s.value}); });
 dash.onData(() => {
   const p = dash.params();
   document.querySelectorAll('[data-cat]').forEach((b) => { const on = b.dataset.cat === (p.category || 'all'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
   document.querySelectorAll('#f-plat').forEach((s) => { s.value = p.platform || ''; });
   document.querySelectorAll('#f-sort').forEach((s) => { s.value = p.sort || 'videos'; });
   document.querySelectorAll('#f-split').forEach((s) => { s.value = p.split || 'type'; });
+  document.querySelectorAll('#f-fmt').forEach((s) => { s.value = p.fmt || ''; });
 });
 
 function dateField(name, key) {
@@ -645,12 +677,15 @@ document.querySelectorAll('table[data-source]').forEach((t) => {
 const setOrClear = (key, value) => dash.setParams({[key]: dash.params()[key] === value ? '' : value});
 const txt = (v) => v === '' || v == null ? '—' : String(v);
 const n0 = (v) => v == null ? '—' : d3.format(',')(v);
-table('catrows', 'bycat', [['label', txt], ['videos', n0], ['channels', n0], ['m_fb', zd], ['m_ig', zd], ['m_yt', zd], ['rs_fb', zd], ['rs_ig', zd], ['rs_yt', zd], ['with_views', n0], ['views', mc], ['median', n0], ['graphics', n0], ['first', (v) => v ? dmy(v) : '—'], ['last', (v) => v ? dmy(v) : '—'], ['undated', n0]],
+table('catrows', 'bycat', [['label', txt], ['videos', n0], ['channels', n0], ['m_fb', zd], ['m_ig', zd], ['m_yt', zd], ['rs_fb', zd], ['rs_ig', zd], ['rs_yt', zd], ['views', mc], ['median', n0], ['graphics', n0], ['first', (v) => v ? dmy(v) : '—'], ['last', (v) => v ? dmy(v) : '—'], ['undated', n0]],
   {click: (r) => dash.setParams({category: r.cat}), on: (r) => r.cat === (dash.params().category || 'all')}, {gs: (f) => /_fb$/.test(f)});
-table('platrows', 'byplatform', [['platform', txt], ['videos', n0], ['with_views', n0], ['views', mc], ['share', (v) => v == null ? '—' : v + '%'], ['median', n0]],
+table('platrows', 'byplatform', [['platform', txt], ['videos', n0], ['views', mc], ['share', (v) => v == null ? '—' : v + '%'], ['median', n0]],
   {click: (r) => setOrClear('platform', r.platform), on: (r) => r.platform === dash.params().platform});
-table('chrows', 'bychannel', [['channel', txt], ['videos', n0], ['daily', n0], ['vox', n0], ['stories', n0], ['interview', n0], ['with_views', n0], ['views', mc], ['share', (v) => v == null ? '—' : v + '%'], ['median', n0], ['last', (v) => v ? dmy(v) : '—']],
-  {click: (r) => setOrClear('channel', r.channel), on: (r) => r.channel === dash.params().channel});
+const CHCOLS = [['channel', txt], ['videos', n0]].concat(['d', 'i', 's', 'v'].flatMap((l) => ['yt', 'ig', 'fb'].map((q) => [l + '_' + q, zd]))).concat([['views', mc], ['share', (v) => v == null ? '—' : v + '%'], ['median', n0], ['last', (v) => v ? dmy(v) : '—']]);
+table('chrows', 'bychan2', CHCOLS,
+  {click: (r) => setOrClear('channel', r.channel), on: (r) => r.channel === dash.params().channel},
+  {heat: true, gs: (f) => /_yt$/.test(f),
+   total: (rows) => { const t = {channel: 'Total'}; CHCOLS.forEach(([f]) => { if (f !== 'channel' && f !== 'share' && f !== 'median' && f !== 'last') t[f] = rows.reduce((a, r) => a + (r[f] || 0), 0); }); return t; }});
 
 const dayRow = {
   click: (r) => { const p = dash.params(); dash.setParams(p.from === r.date && p.to === r.date ? {from: '', to: ''} : {from: r.date, to: r.date}); },
@@ -666,7 +701,7 @@ const slotCols = (keys) => [['date', dd], ['channels', zd]].concat(keys.flatMap(
 dateTable('bd-daily', 'daily', slotCols(['m', 'rs']));
 dateTable('bd-stories', 'stories', slotCols(['m', 'rs']));
 dateTable('bd-interview', 'interview', slotCols(['m', 'rs']));
-dateTable('bd-vox', 'vox', slotCols(['m', 'r1', 'r2', 'r3', 'r4', 'rs']));
+dateTable('bd-vox', 'vox', slotCols(['m', 'rs']));
 
 function bars(name, src, labelKey, valueKey, valueText, limit, onClick) {
   dash.draw(name, (el) => {
