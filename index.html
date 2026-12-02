@@ -142,7 +142,7 @@ body{background:var(--color-bg);color:var(--color-fg);font:14px/1.5 Cambria, Geo
   </section>
   <section class="cd-card" id="bd-vox-card">
     <h3>Vox pop by date</h3>
-    <p class="cd-muted">Main video and Reels as set out in the Vox pop sheet, by the platform column each link sits in. Reels is every reel column (Reel 1, 2, 3 and later) added together. Opinion counts are not in the data behind this dashboard, so they are not shown.</p>
+    <p class="cd-muted">Each channel is expected to do one Vox pop a day, so Vox pops done (# channels) counts the channels that posted a main video that day (a channel with only reels is not counted). Main video and Reels are as set out in the Vox pop sheet, by the platform column each link sits in. Reels is every reel column (Reel 1, 2, 3 and later) added together. Opinion counts are not in the data behind this dashboard, so they are not shown.</p>
     <div class="cd-scroll">
       <table class="cd-bordered" data-source="bydate" data-row-key="date">
         <thead><tr><th rowspan="2" data-field="date">Date</th><th rowspan="2" data-field="channels">Vox pops done<br>(# channels)</th><th colspan="3" class="grp">Main video</th><th colspan="3" class="grp">Reels</th></tr><tr><th data-field="m_fb" class="gs">FB</th><th data-field="m_ig">IG</th><th data-field="m_yt">YT</th><th data-field="rs_fb" class="gs">FB</th><th data-field="rs_ig">IG</th><th data-field="rs_yt">YT</th></tr></thead>
@@ -367,6 +367,7 @@ dash.calc('bydate', {title: 'Summary by date', description: 'Videos per day by p
       } else {
         const fk = {vox: 'sv', stories: 'ss', interview: 'si'}[cat], fp = {vox: 'pv', stories: 'ps', interview: 'pi'}[cat];
         ['m', 'r1', 'r2', 'r3', 'r4', 'rs'].forEach((k) => ['fb', 'ig', 'yt'].forEach((q) => { row[k + '_' + q] = 0; }));
+        if (cat === 'vox') row.channels = new Set(v.filter((r) => r.sv === 'main').map((r) => r.channel)).size;
         v.forEach((r) => {
           const q = pk[r[fp] || r.platform], sl = r[fk];
           if (!q || !sl) return;
